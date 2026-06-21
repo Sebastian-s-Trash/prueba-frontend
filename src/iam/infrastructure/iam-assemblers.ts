@@ -6,24 +6,24 @@ import type { SignInResource, SignUpResource, AuthenticatedUserResource, UserRes
 export class IamAssembler {
     static toSignInResource(command: SignInCommand): SignInResource {
         return {
-            Username: command.username,
-            Password: command.password
+            username: command.username,
+            password: command.password
         };
     }
 
     static toSignUpResource(command: SignUpCommand): SignUpResource {
         return {
-            Username: command.username,
-            Email: command.email,
-            Password: command.password
+            username: command.username,
+            email: command.email,
+            password: command.password
         };
     }
 
     static toEntityFromSignInResponse(resource: AuthenticatedUserResource): User {
-        return new User(resource.Id, resource.Username, resource.Email);
+        return new User(resource.id, resource.username, resource.email);
     }
 
     static toEntityFromUserResource(resource: UserResource): User {
-        return new User(resource.Id, resource.Username, resource.Email);
+        return new User(resource.id, resource.username, resource.email);
     }
 }

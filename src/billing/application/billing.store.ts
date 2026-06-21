@@ -30,7 +30,7 @@ export const useBillingStore = defineStore("billing", () => {
         isLoading.value = true;
         error.value = null;
         try {
-            const response = await billingApi.subscribe({ UserId: userId, PlanName: planName });
+            const response = await billingApi.subscribe({ userId: userId, planName: planName });
             activeSubscription.value = BillingAssembler.toSubscriptionEntity(response.data);
             return true;
         } catch (err: any) {
@@ -84,7 +84,7 @@ export const useBillingStore = defineStore("billing", () => {
     async function processPayment(subscriptionId: number, amount: number): Promise<boolean> {
         isLoading.value = true;
         try {
-            const response = await billingApi.processPayment(subscriptionId, { Amount: amount });
+            const response = await billingApi.processPayment(subscriptionId, { amount: amount });
             const newPayment = BillingAssembler.toPaymentEntity(response.data);
             payments.value.push(newPayment);
             return true;

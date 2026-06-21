@@ -33,8 +33,8 @@ export const useIamStore = defineStore("iam", () => {
             const response = await iamApi.signIn(resource);
             const authUser = response.data;
 
-            token.value = authUser.Token;
-            localStorage.setItem("token", authUser.Token);
+            token.value = authUser.token;
+            localStorage.setItem("token", authUser.token);
 
             const userEntity = IamAssembler.toEntityFromSignInResponse(authUser);
             currentUser.value = userEntity;
@@ -76,7 +76,7 @@ export const useIamStore = defineStore("iam", () => {
         if (!currentUser.value) return false;
         isLoading.value = true;
         try {
-            const response = await iamApi.updateProfile(currentUser.value.id, { Username: username, Email: email });
+            const response = await iamApi.updateProfile(currentUser.value.id, { username: username, email: email });
             const updatedUser = IamAssembler.toEntityFromUserResource(response.data);
             currentUser.value = updatedUser;
             localStorage.setItem("currentUser", JSON.stringify(updatedUser));

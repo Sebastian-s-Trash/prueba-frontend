@@ -28,7 +28,7 @@ export const useNotificationsStore = defineStore("notifications", () => {
 
     async function createAlert(userId: number, message: string, type: string): Promise<boolean> {
         try {
-            const response = await notificationsApi.createAlert({ UserId: userId, Message: message, Type: type });
+            const response = await notificationsApi.createAlert({ userId: userId, message: message, type: type });
             const newAlert = NotificationsAssembler.toEntity(response.data);
             alerts.value.unshift(newAlert);
             return true;

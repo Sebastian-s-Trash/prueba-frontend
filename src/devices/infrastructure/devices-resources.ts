@@ -1,27 +1,27 @@
 import type { DeviceStatus } from "../domain/device.entity";
 
 export interface CreateDeviceResource {
-    Name: string;
-    Type: string;
-    OwnerId: number;
-    Room: string;
+    name: string;
+    type: string;
+    ownerId: number;
+    room: string;
 }
 
 export interface UpdateDeviceResource {
-    Name: string;
-    Room: string;
+    name: string;
+    room: string;
 }
 
 export interface UpdateDeviceStatusResource {
-    Status: DeviceStatus;
+    status: DeviceStatus;
 }
 
 export interface DeviceResource {
-    Id: number;
-    Name: string;
-    Type: string;
-    Status: DeviceStatus;
-    OwnerId: number;
-    Room: string;
-    DateAdded: string;
+    id: number;
+    name: string;
+    type: string;
+    status: DeviceStatus;
+    ownerId: number;
+    room: string;
+    dateAdded: string;
 }

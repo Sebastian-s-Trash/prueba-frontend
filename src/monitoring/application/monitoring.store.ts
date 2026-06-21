@@ -40,7 +40,7 @@ export const useMonitoringStore = defineStore("monitoring", () => {
 
     async function registerReading(deviceId: number, consumptionValue: number): Promise<boolean> {
         try {
-            const response = await monitoringApi.registerReading({ DeviceId: deviceId, ConsumptionValue: consumptionValue });
+            const response = await monitoringApi.registerReading({ deviceId: deviceId, consumptionValue: consumptionValue });
             const newReading = MonitoringAssembler.toReadingEntity(response.data);
             readings.value.push(newReading);
             return true;

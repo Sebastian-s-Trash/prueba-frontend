@@ -4,10 +4,10 @@ import type { EnergyReadingResource, EnergyStatisticsResource } from "./monitori
 export class MonitoringAssembler {
     static toReadingEntity(resource: EnergyReadingResource): EnergyReading {
         return new EnergyReading(
-            resource.Id,
-            resource.DeviceId,
-            resource.ConsumptionValue,
-            new Date(resource.Timestamp)
+            resource.id,
+            resource.deviceId,
+            resource.consumptionValue,
+            new Date(resource.timestamp)
         );
     }
 
@@ -17,11 +17,11 @@ export class MonitoringAssembler {
 
     static toStatisticsEntity(resource: EnergyStatisticsResource): EnergyStatistics {
         return new EnergyStatistics(
-            resource.DeviceId,
-            resource.Period as 'daily' | 'weekly' | 'monthly',
-            resource.TotalConsumption,
-            resource.AverageConsumption,
-            resource.ReadingsCount
+            resource.deviceId,
+            resource.period as 'daily' | 'weekly' | 'monthly',
+            resource.totalConsumption,
+            resource.averageConsumption,
+            resource.readingsCount
         );
     }
 }

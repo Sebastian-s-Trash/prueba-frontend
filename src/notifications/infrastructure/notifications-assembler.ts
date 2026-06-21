@@ -4,12 +4,12 @@ import type { AlertResource } from "./notifications-resources";
 export class NotificationsAssembler {
     static toEntity(resource: AlertResource): Alert {
         return new Alert(
-            resource.Id,
-            resource.UserId,
-            resource.Message,
-            resource.Type,
-            resource.IsRead,
-            new Date(resource.Timestamp)
+            resource.id,
+            resource.userId,
+            resource.message,
+            resource.type,
+            resource.isRead,
+            new Date(resource.timestamp)
         );
     }
 

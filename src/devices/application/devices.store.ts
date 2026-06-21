@@ -34,10 +34,10 @@ export const useDevicesStore = defineStore("devices", () => {
         error.value = null;
         try {
             const response = await devicesApi.registerDevice({
-                Name: name,
-                Type: type,
-                OwnerId: ownerId,
-                Room: room
+                name: name,
+                type: type,
+                ownerId: ownerId,
+                room: room
             });
             const newDevice = DevicesAssembler.toEntity(response.data);
             devices.value.push(newDevice);
@@ -67,7 +67,7 @@ export const useDevicesStore = defineStore("devices", () => {
 
     async function updateDeviceStatus(id: number, status: DeviceStatus): Promise<boolean> {
         try {
-            const response = await devicesApi.updateDeviceStatus(id, { Status: status });
+            const response = await devicesApi.updateDeviceStatus(id, { status: status });
             const updatedDevice = DevicesAssembler.toEntity(response.data);
             const index = devices.value.findIndex(d => d.id === id);
             if (index !== -1) {
@@ -83,7 +83,7 @@ export const useDevicesStore = defineStore("devices", () => {
     async function updateDevice(id: number, name: string, room: string): Promise<boolean> {
         isLoading.value = true;
         try {
-            const response = await devicesApi.updateDevice(id, { Name: name, Room: room });
+            const response = await devicesApi.updateDevice(id, { name: name, room: room });
             const updatedDevice = DevicesAssembler.toEntity(response.data);
             const index = devices.value.findIndex(d => d.id === id);
             if (index !== -1) {

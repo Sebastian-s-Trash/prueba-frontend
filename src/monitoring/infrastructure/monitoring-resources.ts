@@ -1,19 +1,19 @@
 export interface CreateEnergyReadingResource {
-    DeviceId: number;
-    ConsumptionValue: number;
+    deviceId: number;
+    consumptionValue: number;
 }
 
 export interface EnergyReadingResource {
-    Id: number;
-    DeviceId: number;
-    ConsumptionValue: number;
-    Timestamp: string;
+    id: number;
+    deviceId: number;
+    consumptionValue: number;
+    timestamp: string;
 }
 
 export interface EnergyStatisticsResource {
-    DeviceId: number;
-    Period: string;
-    TotalConsumption: number;
-    AverageConsumption: number;
-    ReadingsCount: number;
+    deviceId: number;
+    period: string;
+    totalConsumption: number;
+    averageConsumption: number;
+    readingsCount: number;
 }

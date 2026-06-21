@@ -49,7 +49,7 @@
       <div class="border-t border-white/5 pt-6 space-y-4">
         <div class="flex items-center space-x-3 px-2">
           <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-blue-500 to-indigo-600 flex items-center justify-center font-bold text-white shadow-md">
-            {{ iamStore.currentUser?.username.substring(0, 2).toUpperCase() || 'U' }}
+            {{ iamStore.currentUser?.username?.substring(0, 2).toUpperCase() || 'U' }}
           </div>
           <div class="overflow-hidden">
             <h4 class="text-sm font-semibold text-white truncate">{{ iamStore.currentUser?.username }}</h4>

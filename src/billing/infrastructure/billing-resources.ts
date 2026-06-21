@@ -1,25 +1,25 @@
 export interface SubscribeResource {
-    UserId: number;
-    PlanName: string;
+    userId: number;
+    planName: string;
 }
 
 export interface ProcessPaymentResource {
-    Amount: number;
+    amount: number;
 }
 
 export interface SubscriptionResource {
-    Id: number;
-    UserId: number;
-    PlanName: string;
-    Status: string;
-    StartDate: string;
-    EndDate: string;
+    id: number;
+    userId: number;
+    planName: string;
+    status: string;
+    startDate: string;
+    endDate: string;
 }
 
 export interface PaymentResource {
-    Id: number;
-    SubscriptionId: number;
-    Amount: number;
-    PaymentDate: string;
-    Status: string;
+    id: number;
+    subscriptionId: number;
+    amount: number;
+    paymentDate: string;
+    status: string;
 }

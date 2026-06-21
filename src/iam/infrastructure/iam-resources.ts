@@ -1,33 +1,33 @@
 export interface SignUpResource {
-    Username: string;
-    Email: string;
-    Password?: string;
+    username: string;
+    email: string;
+    password?: string;
 }
 
 export interface SignInResource {
-    Username: string;
-    Password?: string;
+    username: string;
+    password?: string;
 }
 
 export interface UpdateProfileResource {
-    Username: string;
-    Email: string;
+    username: string;
+    email: string;
 }
 
 export interface RecoverPasswordResource {
-    Username: string;
-    NewPassword?: string;
+    username: string;
+    newPassword?: string;
 }
 
 export interface AuthenticatedUserResource {
-    Id: number;
-    Username: string;
-    Email: string;
-    Token: string;
+    id: number;
+    username: string;
+    email: string;
+    token: string;
 }
 
 export interface UserResource {
-    Id: number;
-    Username: string;
-    Email: string;
+    id: number;
+    username: string;
+    email: string;
 }

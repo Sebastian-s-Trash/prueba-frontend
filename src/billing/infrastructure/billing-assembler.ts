@@ -4,22 +4,22 @@ import type { SubscriptionResource, PaymentResource } from "./billing-resources"
 export class BillingAssembler {
     static toSubscriptionEntity(resource: SubscriptionResource): Subscription {
         return new Subscription(
-            resource.Id,
-            resource.UserId,
-            resource.PlanName,
-            resource.Status,
-            new Date(resource.StartDate),
-            new Date(resource.EndDate)
+            resource.id,
+            resource.userId,
+            resource.planName,
+            resource.status,
+            new Date(resource.startDate),
+            new Date(resource.endDate)
         );
     }
 
     static toPaymentEntity(resource: PaymentResource): Payment {
         return new Payment(
-            resource.Id,
-            resource.SubscriptionId,
-            resource.Amount,
-            new Date(resource.PaymentDate),
-            resource.Status
+            resource.id,
+            resource.subscriptionId,
+            resource.amount,
+            new Date(resource.paymentDate),
+            resource.status
         );
     }
 

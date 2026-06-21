@@ -4,13 +4,13 @@ import type { DeviceResource } from "./devices-resources";
 export class DevicesAssembler {
     static toEntity(resource: DeviceResource): Device {
         return new Device(
-            resource.Id,
-            resource.Name,
-            resource.Type,
-            resource.Status,
-            resource.OwnerId,
-            resource.Room,
-            new Date(resource.DateAdded)
+            resource.id,
+            resource.name,
+            resource.type,
+            resource.status,
+            resource.ownerId,
+            resource.room,
+            new Date(resource.dateAdded)
         );
     }
 

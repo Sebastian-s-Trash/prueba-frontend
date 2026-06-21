@@ -1,14 +1,14 @@
 export interface CreateAlertResource {
-    UserId: number;
-    Message: string;
-    Type: string;
+    userId: number;
+    message: string;
+    type: string;
 }
 
 export interface AlertResource {
-    Id: number;
-    UserId: number;
-    Message: string;
-    Type: string;
-    IsRead: boolean;
-    Timestamp: string;
+    id: number;
+    userId: number;
+    message: string;
+    type: string;
+    isRead: boolean;
+    timestamp: string;
 }
